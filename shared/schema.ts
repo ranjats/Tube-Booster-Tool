@@ -1,18 +1,35 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+// We use Zod for form validation on the client side
+
+export const tagGeneratorSchema = z.object({
+  topic: z.string().min(1, "Topic is required"),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+export const descriptionGeneratorSchema = z.object({
+  topic: z.string().min(1, "Topic is required"),
+  keyPoints: z.string().optional(),
+  channelInfo: z.string().optional(),
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export const hashtagGeneratorSchema = z.object({
+  topic: z.string().min(1, "Topic is required"),
+});
+
+export type TagResult = {
+  tag: string;
+  volume: 'high' | 'medium' | 'low';
+};
+
+export type HashtagResult = {
+  tag: string;
+  trending: boolean;
+};
+
+export type HistoryItem = {
+  id: string;
+  type: 'tags' | 'description' | 'hashtags' | 'all';
+  topic: string;
+  content: string; // JSON stringified result
+  timestamp: number;
+};
