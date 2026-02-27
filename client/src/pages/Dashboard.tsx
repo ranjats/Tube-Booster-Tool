@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Wand2, Zap, LayoutPanelLeft } from "lucide-react";
+import { Wand2, Zap, LayoutPanelLeft, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
